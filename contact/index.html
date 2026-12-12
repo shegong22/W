@@ -95,9 +95,9 @@ Error generating stack: `+l.message+`
 
     <!-- tide-announcement:v1:start -->
 <div class="tide-ann" id="tide-ann" role="region" aria-label="Site announcement">
-  <a class="tide-ann-hit" href="https://wa.me/85266153262?text=Hello%2C%20I%20was%20previously%20in%20contact%20with%20you%20via%20%2B852%204708%201796." target="_blank" rel="noopener" aria-label="Our number ending 1796 is no longer in use. Tap to message us on our verified WhatsApp."><span class="tide-ann-inner">
+  <a class="tide-ann-hit" href="https://wa.me/85266153262?text=Hello%2C%20I%20was%20previously%20in%20contact%20with%20you%20via%20%2B852%204708%201796." target="_blank" rel="noopener" aria-label="Our number +852 4708 1796 is no longer in use. Tap to message us on our verified WhatsApp."><span class="tide-ann-inner">
     <span class="tide-ann-label">NOTICE</span>
-    <span class="tide-ann-text">Our number ending 1796 is no longer in use. Tap to message us on our verified WhatsApp.</span>
+    <span class="tide-ann-text">Our number +852 4708 1796 is no longer in use. Tap to message us on our verified WhatsApp.</span>
     <span class="tide-ann-cta">Chat on WhatsApp<span aria-hidden="true">&rarr;</span></span>
   </span></a>
   <button class="tide-ann-close" type="button" aria-label="Dismiss announcement">&times;</button>
@@ -129,7 +129,7 @@ a.tide-ann-hit:focus-visible{outline:2px solid #0b2345;outline-offset:-3px}
   if(!el) return;
   var until=parseInt(el.getAttribute('data-until')||'0',10);
   if(until&&Date.now()>until){el.remove();return;}
-  var KEY='tide-ann-v4';
+  var KEY='tide-ann-v5';
   try{
     var t=parseInt(localStorage.getItem(KEY)||'0',10);
     if(t&&Date.now()-t<7*86400000){el.remove();return;}
