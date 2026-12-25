@@ -115,8 +115,7 @@ Error generating stack: `+l.message+`
     {src:BASE+'snowball-5.png',kind:'ball'},
     {src:BASE+'ornament-red-small.png',kind:'orn'},{src:BASE+'ornament-red-2.png',kind:'orn'},
     {src:BASE+'ornament-gold.png',kind:'orn'},{src:BASE+'star-gold.png',kind:'orn'},
-    {src:BASE+'snowman.png',kind:'big'},{src:BASE+'christmas-tree.png',kind:'big'},
-    {src:BASE+'reindeer.png',kind:'big'}
+    {src:BASE+'snowman.png',kind:'big'}
   ];
   var imgs=[],readyCount=0,allReady=false;
   PICS.forEach(function(p,i){
@@ -135,9 +134,9 @@ Error generating stack: `+l.message+`
 
   function pickKind(){
     var r=Math.random();
-    if(r<0.58) return 'flake';
-    if(r<0.80) return 'ball';
-    if(r<0.92) return 'orn';
+    if(r<0.60) return 'flake';
+    if(r<0.84) return 'ball';
+    if(r<0.96) return 'orn';
     return 'big';
   }
   function newFlake(initial, kind){
@@ -146,7 +145,7 @@ Error generating stack: `+l.message+`
     if(kind==='flake'){ size=14+Math.random()*26; a=0.5+Math.random()*0.45; spin=(Math.random()-0.5)*0.018; }
     else if(kind==='ball'){ size=9+Math.random()*13; a=0.55+Math.random()*0.4; spin=0; }
     else if(kind==='orn'){ size=16+Math.random()*22; a=0.55+Math.random()*0.4; spin=(Math.random()-0.5)*0.01; }
-    else { size=40+Math.random()*34; a=0.85+Math.random()*0.15; spin=0; }
+    else { size=20+Math.random()*14; a=0.8+Math.random()*0.2; spin=0; }
     var pool=[];
     for(var i=0;i<PICS.length;i++) if(PICS[i].kind===kind) pool.push(i);
     var idx=pool[(Math.random()*pool.length)|0];
@@ -154,10 +153,10 @@ Error generating stack: `+l.message+`
       x:Math.random()*W,
       y:initial?Math.random()*H:-(size+10),
       size:size,
-      vy:(kind==='big'?0.22+Math.random()*0.4:0.35+Math.random()*0.85),
-      drift:0.15+Math.random()*0.55,
+      vy:(kind==='big'?0.18+Math.random()*0.28:0.35+Math.random()*0.85),
+      drift:(kind==='big'?0.06+Math.random()*0.12:0.05+Math.random()*0.22),
       phase:Math.random()*Math.PI*2,
-      speed:0.005+Math.random()*0.01,
+      speed:0.0015+Math.random()*0.0035,
       rot:Math.random()*Math.PI*2,
       spin:spin,
       a:a,
